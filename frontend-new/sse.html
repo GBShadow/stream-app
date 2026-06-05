@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SSE — Streams Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p><a href="index.html">← Hub</a></p>
+    <h1>SSE (EventSource)</h1>
+
+    <div class="buttons">
+      <button id="startBtn">Iniciar</button>
+      <button id="pauseBtn">Pausar (close)</button>
+      <button id="resumeBtn">Retomar</button>
+    </div>
+
+    <div id="status"></div>
+    <pre id="metrics" class="metrics">lastEventId via query startFrom na retomada</pre>
+    <ul id="list"></ul>
+
+    <script type="module" src="js/sse.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Streams Lab — Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Streams Lab (frontend-new)</h1>
+    <p class="note">
+      Backend em <strong>http://localhost:3001</strong>. Rode
+      <code>cd backend-new && npm run dev</code>. Para byte-resume:
+      <code>npm run build-index</code>.
+    </p>
+    <div id="health" class="metrics">Verificando backend...</div>
+
+    <ul class="hub-list">
+      <li>
+        <a href="ndjson.html">NDJSON + fetch</a>
+        <p class="note">
+          for await, AbortController (pause dura), dedupe, métricas, comparação
+          skip vs byte
+        </p>
+      </li>
+      <li>
+        <a href="sse.html">SSE (EventSource)</a>
+        <p class="note">Server-Sent Events, Last-Event-ID na retomada</p>
+      </li>
+      <li>
+        <a href="websocket.html">WebSocket</a>
+        <p class="note">Pause suave na mesma conexão (sem reler CSV)</p>
+      </li>
+      <li>
+        <a href="session-control.html">HTTP Session + POST control</a>
+        <p class="note">Pause suave via POST /control/:clientId/pause|resume</p>
+      </li>
+      <li>
+        <a href="virtual-list.html">Lista virtual</a>
+        <p class="note">Stream contínuo, DOM só renderiza janela visível</p>
+      </li>
+      <li>
+        <a href="readable-stream.html">ReadableStream + TransformStream</a>
+        <p class="note">Parser NDJSON no browser via Web Streams API</p>
+      </li>
+    </ul>
+
+    <script type="module">
+      import { API_BASE } from "./js/config.js";
+
+      fetch(`${API_BASE}/health`)
+        .then((r) => r.json())
+        .then((data) => {
+          document.getElementById("health").textContent = JSON.stringify(
+            data,
+            null,
+            2,
+          );
+        })
+        .catch(() => {
+          document.getElementById("health").textContent =
+            "Backend offline. Inicie backend-new na porta 3001.";
+        });
+    </script>
+  </body>
+</html>

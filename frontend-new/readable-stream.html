@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ReadableStream — Streams Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p><a href="index.html">← Hub</a></p>
+    <h1>ReadableStream + TransformStream</h1>
+    <p class="note">
+      response.body → TextDecoderStream → parser NDJSON → for await de objetos.
+      Demo limita a 200 itens na lista.
+    </p>
+
+    <div class="buttons">
+      <button id="startBtn">Iniciar</button>
+      <button id="pauseBtn">Abort</button>
+    </div>
+
+    <div id="status"></div>
+    <pre id="log" class="metrics">{}</pre>
+    <ul id="list"></ul>
+
+    <script type="module" src="js/readable-transform.js"></script>
+  </body>
+</html>

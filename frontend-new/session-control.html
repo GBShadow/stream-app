@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HTTP Session — Streams Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p><a href="index.html">← Hub</a></p>
+    <h1>Pause suave via HTTP</h1>
+    <p class="note">
+      GET /stream/session + POST /control/:clientId/pause|resume na mesma conexão.
+    </p>
+
+    <div class="buttons">
+      <button id="startBtn">Iniciar sessão</button>
+      <button id="pauseBtn">Pause (POST)</button>
+      <button id="resumeBtn">Resume (POST)</button>
+    </div>
+
+    <div id="status"></div>
+    <pre id="metrics" class="metrics">{}</pre>
+    <ul id="list"></ul>
+
+    <script type="module">
+      import { API_BASE } from "./js/config.js";
+      import { readChunks, parseNdjsonLines, renderItem } from "./js/utils.js";
+
+      const statusEl = document.getElementById("status");
+      const metricsEl = document.getElementById("metrics");
+      const list = document.getElementById("list");
+      let clientId = null;
+      let controller = null;
+
+      document.getElementById("startBtn").addEventListener("click", async () => {
+        list.innerHTML = "";
+        clientId = null;
+        controller = new AbortController();
+
+        const response = await fetch(`${API_BASE}/stream/session`, {
+          signal: controller.signal,
+        });
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        for await (const chunk of readChunks(reader)) {
+          buffer += decoder.decode(chunk, { stream: true });
+          buffer = parseNdjsonLines(buffer, (parsed) => {
+            if (parsed.type === "clientId") clientId = parsed.clientId;
+            if (parsed.type === "metrics")
+              metricsEl.textContent = JSON.stringify(parsed, null, 2);
+            if (parsed.type === "data") {
+              for (const item of parsed.items) {
+                const li = document.createElement("li");
+                li.innerHTML = renderItem(item);
+                list.appendChild(li);
+              }
+              statusEl.textContent = `Sessão ${clientId} — até ${parsed.currentIndex}`;
+            }
+          });
+        }
+      });
+
+      document.getElementById("pauseBtn").addEventListener("click", async () => {
+        if (!clientId) return;
+        const r = await fetch(`${API_BASE}/control/${clientId}/pause`, {
+          method: "POST",
+        });
+        statusEl.textContent = JSON.stringify(await r.json());
+      });
+
+      document.getElementById("resumeBtn").addEventListener("click", async () => {
+        if (!clientId) return;
+        const r = await fetch(`${API_BASE}/control/${clientId}/resume`, {
+          method: "POST",
+        });
+        statusEl.textContent = JSON.stringify(await r.json());
+      });
+    </script>
+  </body>
+</html>

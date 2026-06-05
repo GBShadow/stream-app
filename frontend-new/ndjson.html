@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NDJSON — Streams Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p><a href="index.html">← Hub</a></p>
+    <h1>NDJSON + fetch (for await)</h1>
+    <p class="note">
+      Pause dura = AbortController. Compare retomada com skip vs índice byte
+      (métricas skipMs).
+    </p>
+
+    <div class="buttons">
+      <button id="startBtn">Iniciar</button>
+      <button id="pauseBtn">Pausar (abort)</button>
+      <button id="resumeBtn">Retomar (skip)</button>
+      <button id="byteResumeBtn">Retomar (byte)</button>
+    </div>
+
+    <div id="status"></div>
+    <pre id="metrics" class="metrics">{}</pre>
+    <ul id="list"></ul>
+
+    <script type="module" src="js/ndjson.js"></script>
+  </body>
+</html>
